@@ -73,6 +73,7 @@ def main():
     ap.add_argument("--clip-len", type=float, default=3.0)
     ap.add_argument("--mute", action="store_true")
     ap.add_argument("--no-reframe", action="store_true")
+    ap.add_argument("--template", help="visual look: boost/mirror/zoom/grade/film/speed")
     ap.add_argument("--no-render", action="store_true", help="sirf plan likho")
     a = ap.parse_args()
 
@@ -99,7 +100,8 @@ def main():
         planname = f"plan{suffix}.json" if suffix else "plan.json"
         out = f"out/LONG{suffix}.mp4"
         plan = {"source": a.source, "format": fmt, "out": out,
-                "mute": a.mute, "no_reframe": a.no_reframe, "segments": segs}
+                "mute": a.mute, "no_reframe": a.no_reframe,
+                "template": a.template, "segments": segs}
         json.dump(plan, open(os.path.join(pdir, planname), "w"), indent=2)
         print(f"  plan: {planname}  ({len(segs)} clips, {fmt})")
         made.append(planname)

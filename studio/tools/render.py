@@ -131,6 +131,16 @@ def main():
     segs = plan["segments"]
     mute = plan.get("mute", False)
     no_reframe = plan.get("no_reframe", False)
+    template = plan.get("template")  # optional visual look (templates.py)
+    look = ""
+    if template:
+        try:
+            from templates import vf as _tvf
+            lk = _tvf(template)
+            if lk and lk != "null":
+                look = "," + lk
+        except Exception:
+            look = ""
 
     tmp = os.path.join(pdir, ".cuts")
     os.makedirs(tmp, exist_ok=True)
@@ -142,7 +152,7 @@ def main():
         cx = 0.5 if no_reframe else face_center_x(src, mid, src_w, src_h)
         vf = f"scale={ow}:{oh}:force_original_aspect_ratio=decrease,pad={ow}:{oh}:-1:-1:black" \
             if no_reframe else reframe_filter(src_w, src_h, ow, oh, cx)
-        vf += ",setsar=1,fps=30,format=yuv420p"
+        vf += look + ",setsar=1,fps=30,format=yuv420p"
         part = os.path.join(tmp, f"c{i:03d}.mp4")
         cmd = ["ffmpeg", "-y", "-v", "error", "-ss", str(s), "-to", str(e), "-i", src,
                "-vf", vf]
