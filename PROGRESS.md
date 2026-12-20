@@ -25,3 +25,7 @@ Python 3.11/3.12). Agar opencv adhura ho to tool center-crop par gir jaata hai (
 - Data: `studio/data/fights.csv`, `studio/data/fighters.csv` (user ki apni Google Sheet se export).
 - Koi license.py / key / server NAHI — kisi bhi device par clone kar ke chalao.
 - Workflow inspired by Boxing Highlights Studio.
+
+## v1.0 structure match (owner parity)
+- 20 tools, niche/ + templates/ docs, xlsx data, START-HERE/UPDATES/REPLICATE, studio/CLAUDE.md.
+- license.py / config.env NEVER copied (own code + own data).

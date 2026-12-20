@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boxing Studio — Thumbnail Gallery</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;background:#111;color:#eee;margin:0;padding:24px}
+  h1{font-weight:800;letter-spacing:.5px}
+  .note{color:#aaa;max-width:640px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-top:20px}
+  .card{background:#1b1b1f;border-radius:10px;overflow:hidden;border:1px solid #2a2a30}
+  .card img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:#000}
+  .card .cap{padding:10px 12px;font-size:14px}
+  .views{color:#f55;font-weight:700}
+</style>
+</head>
+<body>
+  <h1>🥊 Thumbnail Gallery</h1>
+  <p class="note">Apni research ke viral thumbnails yahan rakho (competitor se seekhne ke liye — footage copy nahi).
+  Images <code>studio/niche/thumbs/</code> mein daalo, phir neeche cards barhao.</p>
+  <div class="grid" id="grid">
+    <!-- example card -->
+    <div class="card">
+      <img src="thumbs/example.jpg" alt="" onerror="this.style.opacity=.2">
+      <div class="cap">Example style — <span class="views">0 views</span></div>
+    </div>
+  </div>
+</body>
+</html>
