@@ -1,0 +1,15 @@
+# downloads & renders (never commit video)
+studio/projects/
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.part
+# secrets
+config.env
+.env
+*.key
+# python
+__pycache__/
+*.pyc
+.DS_Store
