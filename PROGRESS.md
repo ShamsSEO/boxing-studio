@@ -15,7 +15,7 @@ Apni personal boxing-highlights studio (apna code + apna data, bina kisi license
 | story.py | Title/Story video (narration + cards + slow-mo) | ✅ test build PASS |
 | thumbnail.py | Thumbnail styles (5) | ✅ |
 | menu.py | START MENU | ✅ |
-| GitHub | Push to user's account | ⏳ |
+| GitHub | Push to ShamsSEO/boxing-studio | ✅ live (public) |
 
 ## Note: opencv / face detection
 Face-aware reframe + face-cut QC ke liye working opencv chahiye (`opencv-python` 4.x,
