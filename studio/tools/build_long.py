@@ -9,10 +9,14 @@ Intro se shuru -> chhote spaced action clips -> KO/decision end par (lazmi).
   python3 studio/tools/build_long.py --project ali-foreman --format 16:9,9:16 \
       --intro "204-260" --decision "1852-1872" --clips 26
 
+  # KO khud dhoondo (crowd roar/loudness se) — --decision chhod do:
+  python3 studio/tools/build_long.py --project ali-foreman --format 16:9 \
+      --intro "204-260" --auto-ko
+
 Structures: best-parts (default) · crop-skip · hook (KO ka 2s teaser pehle)
 Formats: 16:9 9:16 4:3 1:1 4:5  (kai ek saath: 16:9,9:16)
 """
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
@@ -68,6 +72,8 @@ def main():
                     choices=["best-parts", "crop-skip", "hook"])
     ap.add_argument("--intro", help="announcer intro range, e.g. 204-260")
     ap.add_argument("--decision", help="KO/decision range, e.g. 1852-1872")
+    ap.add_argument("--auto-ko", dest="auto_ko", action="store_true",
+                    help="KO window khud action.py (loudness) se dhoondo — --decision na do to")
     ap.add_argument("--end", type=float, help="fight khatam (ceremony skip)")
     ap.add_argument("--clips", type=int, default=24)
     ap.add_argument("--clip-len", type=float, default=3.0)
@@ -88,6 +94,18 @@ def main():
         sys.exit(f"source nahi mila: {src} (--url do ya raw.mp4 rakho)")
 
     total = dur(src)
+    # auto-KO: agar --decision nahi diya aur --auto-ko hai, action.py (loudness) se guess
+    if a.auto_ko and not a.decision:
+        print("🤖 auto-KO: action.py (crowd roar) se KO dhoond rahe…")
+        r = subprocess.run([sys.executable, os.path.join(HERE, "action.py"), src, "--ko"],
+                           capture_output=True, text=True)
+        m = re.search(r"KO_RANGE:\s*([0-9.]+-[0-9.]+)", (r.stdout or "") + (r.stderr or ""))
+        if m:
+            a.decision = m.group(1)
+            print(f"   -> --decision {a.decision}  (sheet.py se pakka karo)")
+        else:
+            print("   ! auto-KO fail — --decision khud do. (output:",
+                  (r.stdout or r.stderr).strip()[-160:], ")")
     intro = parse_range(a.intro) if a.intro else None
     decision = parse_range(a.decision) if a.decision else None
     clip_len = 2.5 if "9:16" in a.format else a.clip_len
